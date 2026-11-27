@@ -1,13 +1,22 @@
-# Práctica: Docker Compose LAMP
-**Autor/a:** ANP
+## Despliegue y Servicios Activos
 
-| Elemento / Archivo | Descripción de su función en el proyecto |
-| :--- | :--- |
-| **docker-compose.yml** | Archivo principal de configuración que define los servicios (Apache/PHP, MySQL, phpMyAdmin), redes y volúmenes necesarios para levantar el entorno LAMP con Docker. |
-| **sample.env** | Archivo de plantilla que contiene las variables de entorno predeterminadas (como contraseñas y nombres de bases de datos) que se pueden copiar y renombrar a `.env` para configurar la aplicación. |
-| **www/** | Directorio raíz donde se almacenan los archivos de código fuente de la aplicación web (por ejemplo, scripts de PHP o archivos HTML) que serán interpretados por el servidor web. |
-| **bin/** | Carpeta destinada a almacenar scripts de utilidad o comandos auxiliares para automatizar tareas del contenedor o del sistema. |
-| **config/** | Directorio que contiene los archivos de configuración personalizados para los servicios, tales como la configuración de PHP, Apache o MySQL. |
-| **data/** | Carpeta utilizada para el almacenamiento persistente de los datos de la base de datos MySQL, asegurando que no se pierdan al apagar los contenedores. |
-| **logs/** | Directorio donde se guardan los archivos de registro (logs) generados por los diferentes servicios (errores de Apache, accesos, MySQL), útil para depuración. |
-| **.gitignore** | Archivo de configuración que especifica a Git qué archivos y carpetas del proyecto local deben ignorarse y no subirse al repositorio remoto (por ejemplo, credenciales reales o datos temporales). |
+### Tabla de Servicios
+| Servicio | Función | Puerto interno | Puerto externo |
+| :--- | :--- | :--- | :--- |
+| **Apache/PHP** | Servidor web y procesador de scripts PHP para atender las peticiones de la aplicación. | 80 | 8081 |
+| **MySQL** | Sistema de gestión de bases de datos relacionales para almacenar los datos del sistema. | 3306 | 3306 |
+| **phpMyAdmin** | Interfaz web de administración gráfica para gestionar las bases de datos MySQL de forma sencilla. | 80 | 8082 |
+| **Redis** | Sistema de almacenamiento en memoria de tipo clave-valor para caché y optimización. | 6379 | 6379 |
+
+### Preguntas del apartado
+
+* **¿Qué diferencia hay entre imagen y contenedor?**
+  Una imagen es una plantilla estática de solo lectura que incluye el código, las librerías y dependencias necesarias. Un contenedor es una instancia en ejecución de esa imagen; es decir, un entorno aislado y activo con sus propios procesos.
+
+* **¿Qué diferencia hay entre puerto interno y externo?**
+  El puerto interno es el número de puerto en el que escucha el servicio dentro de la red del contenedor (por ejemplo, el puerto 80 del servidor web). El puerto externo es el puerto expuesto en la máquina anfitriona (tu Windows) que redirige el tráfico hacia el contenedor (por ejemplo, el 8081).
+
+* **¿Por qué Apache funciona sin instalarlo directamente en Windows?**
+  Porque Apache se ejecuta dentro de un contenedor de Docker que contiene su propio entorno aislado (generalmente basado en Linux), gestionado por el motor de Docker Desktop, evitando la necesidad de instalar servicios web nativos directamente en el sistema operativo Windows.
+
+![Contenedores activos](capturas/docker.png)
