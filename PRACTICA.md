@@ -20,3 +20,16 @@
   Porque Apache se ejecuta dentro de un contenedor de Docker que contiene su propio entorno aislado (generalmente basado en Linux), gestionado por el motor de Docker Desktop, evitando la necesidad de instalar servicios web nativos directamente en el sistema operativo Windows.
 
 ![Contenedores activos](capturas/docker.png)
+### Paso 3: Responder las preguntas
+
+* **¿Por qué `database` y no `localhost`?**
+  Porque en la red interna de Docker, cada contenedor tiene asignado un nombre de host basado en el nombre de su servicio en el archivo `docker-compose.yml`. Al usar `database`, PHP busca el contenedor de MySQL dentro de esa red privada en lugar de buscar en el propio equipo local (`localhost`).
+
+* **¿Qué contenedores se comunican?**
+  El contenedor web (`webserver` / Apache+PHP) y el contenedor de base de datos (`database` / MySQL).
+
+* **¿Por qué usar variables de entorno para las credenciales?**
+  Para evitar escribir contraseñas y nombres de usuario directamente en el código fuente, mejorando la seguridad y permitiendo modificar las credenciales fácilmente sin alterar el código de la aplicación.
+
+* **¿Qué ocurre si MySQL deja de funcionar?**
+  Que las páginas PHP que intenten realizar consultas a la base de datos mostrarán un error de conexión, ya que el servicio de datos no estará disponible para responder a las peticiones del servidor web.
